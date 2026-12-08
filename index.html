@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EcoLife | Make Every Choice Count</title>
+<style>
+:root{--green:#1e6b50;--deep:#123d30;--mint:#e9f5ed;--lime:#c9e8a5;--cream:#fbfaf5;--ink:#19352b;--muted:#64776d;--white:#fff;--shadow:0 14px 40px #163d2b12}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--cream);color:var(--ink);font-family:Arial,Helvetica,sans-serif;line-height:1.6}
+header{position:sticky;top:0;z-index:10;background:#fbfaf5ed;backdrop-filter:blur(12px);border-bottom:1px solid #e5eee6}
+.nav{max-width:1180px;margin:auto;padding:13px 22px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+.logo{font-size:1.45rem;font-weight:900;color:var(--deep);letter-spacing:-1px}.logo span{color:#79a95b}
+nav{display:flex;gap:6px;flex-wrap:wrap}nav button{border:0;background:transparent;padding:10px 12px;border-radius:22px;color:var(--ink);font-weight:700;cursor:pointer}nav button:hover,nav button.active{background:var(--mint);color:var(--green)}
+.menu{display:none;border:0;background:var(--mint);border-radius:10px;padding:9px 12px;font-size:1.2rem}
+main{max-width:1180px;margin:auto;padding:28px 22px 70px}.page{display:none;animation:fade .3s ease}.page.active{display:block}@keyframes fade{from{opacity:.4;transform:translateY(5px)}to{opacity:1;transform:none}}
+.hero{background:linear-gradient(120deg,#143e30,#2f7955 65%,#8bbd68);color:white;border-radius:30px;padding:58px 54px;display:grid;grid-template-columns:1.2fr .8fr;gap:25px;align-items:center;overflow:hidden;position:relative}
+.hero:after{content:"";position:absolute;width:340px;height:340px;border:1px solid #ffffff38;border-radius:50%;right:-70px;top:-110px;box-shadow:0 0 0 35px #ffffff0b,0 0 0 75px #ffffff09}
+.eyebrow{text-transform:uppercase;letter-spacing:2px;font-size:.75rem;font-weight:800;color:#d6efc5}.hero h1{font-size:clamp(2.5rem,5vw,4.6rem);line-height:1.04;margin:14px 0 18px;letter-spacing:-2px}.hero p{max-width:570px;color:#e3f0e7;font-size:1.08rem}.hero-art{font-size:9rem;text-align:center;filter:drop-shadow(0 16px 12px #092b2044);z-index:1}.btn{border:0;border-radius:30px;padding:13px 21px;background:var(--lime);color:var(--deep);font-weight:800;cursor:pointer;transition:.2s}.btn:hover{transform:translateY(-2px);filter:brightness(.97)}.btn.secondary{background:var(--green);color:white}.btn.outline{background:transparent;border:1px solid #c8d9cc;color:var(--green)}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:15px;margin:42px 0 18px}.section-head h2{margin:0;font-size:1.8rem;letter-spacing:-.7px}.section-head p{margin:4px 0 0;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}.card{background:white;border:1px solid #e7eee8;border-radius:22px;padding:23px;box-shadow:var(--shadow)}.card .emoji{font-size:2rem}.card h3{margin:10px 0 5px}.card p{margin:0;color:var(--muted)}.card .small-link{margin-top:17px;color:var(--green);font-weight:800;cursor:pointer;display:inline-block}
+.stat-row{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-top:20px}.stat{background:var(--mint);border-radius:18px;padding:18px}.stat strong{display:block;font-size:1.8rem;color:var(--green)}.stat span{font-size:.9rem;color:var(--muted)}
+.banner{margin-top:24px;background:#edf3df;border-radius:22px;padding:25px;display:flex;justify-content:space-between;align-items:center;gap:15px}.banner h3{margin:0 0 5px}.banner p{margin:0;color:var(--muted)}
+.page-title{padding:22px 0 10px}.page-title .eyebrow{color:var(--green)}.page-title h1{font-size:2.6rem;letter-spacing:-1.3px;margin:5px 0}.page-title p{color:var(--muted);max-width:700px;margin:0}
+.feature-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:24px}.feature{background:white;border:1px solid #e6eee7;border-radius:22px;overflow:hidden;box-shadow:var(--shadow)}.feature-top{padding:24px;background:linear-gradient(135deg,#e8f4e8,#f7f6e9);font-size:2.6rem}.feature-body{padding:22px}.feature-body h3{margin:0 0 7px}.feature-body p{color:var(--muted);margin:0}
+.tip{background:#f0f6e9;border-left:4px solid #83ae62;padding:13px 16px;border-radius:0 12px 12px 0;margin-top:14px;color:#405d47}
+.tool-layout{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:24px}.tool-card{background:white;border:1px solid #e6eee7;border-radius:22px;padding:25px;box-shadow:var(--shadow)}label{font-weight:700;display:block;margin:14px 0 6px}input,select,textarea{width:100%;padding:13px 14px;border:1px solid #d8e4da;border-radius:12px;background:#fcfdfb;font:inherit;color:var(--ink)}input:focus,select:focus,textarea:focus{outline:2px solid #9cc58a;border-color:transparent}.result{background:var(--mint);border-radius:16px;padding:17px;margin-top:17px;min-height:76px}.result strong{font-size:1.5rem;color:var(--green)}
+.quiz-option{display:block;text-align:left;width:100%;margin:9px 0;padding:13px 15px;border:1px solid #dce8dd;background:#fff;border-radius:12px;cursor:pointer;font:inherit}.quiz-option:hover{border-color:#76a66b;background:#f5faf3}.quiz-option.selected{border:2px solid var(--green);background:var(--mint)}.feedback{font-weight:700;margin-top:12px;min-height:28px}
+.progress{height:10px;background:#e7eee8;border-radius:20px;overflow:hidden;margin:12px 0}.progress div{height:100%;background:#6eaa62;width:0%;transition:.3s}
+.chat{height:300px;overflow:auto;background:#f6faf6;border-radius:16px;padding:14px;margin:15px 0;border:1px solid #e6eee7}.bubble{max-width:88%;padding:11px 14px;border-radius:15px;margin:8px 0;background:white;border:1px solid #e6eee7}.bubble.user{margin-left:auto;background:#e5f2e6;border-color:#d4e8d4}.chat-controls{display:flex;gap:8px}.chat-controls input{flex:1}
+footer{background:var(--deep);color:#e6f0e7;padding:30px 22px}.footer-inner{max-width:1180px;margin:auto;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}.footer-inner p{color:#bdd0c2;margin:4px 0}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#153f30;color:white;padding:12px 18px;border-radius:30px;box-shadow:var(--shadow);display:none;z-index:20}
+@media(max-width:800px){.hero{grid-template-columns:1fr;padding:38px 27px}.hero-art{font-size:6rem}.grid{grid-template-columns:1fr 1fr}.feature-grid,.tool-layout{grid-template-columns:1fr}.stat-row{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.nav{flex-wrap:wrap}.menu{display:block}nav{display:none;width:100%;flex-direction:column}nav.open{display:flex}nav button{text-align:left}.grid{grid-template-columns:1fr}.hero h1{font-size:2.8rem}.section-head{align-items:start;flex-direction:column}.stat-row{grid-template-columns:1fr 1fr}.banner{align-items:start;flex-direction:column}.page-title h1{font-size:2.2rem}}
+</style>
+</head>
+<body>
+<header><div class="nav">
+  <div class="logo">🌱 Eco<span>Life</span></div>
+  <button class="menu" id="menuBtn" aria-label="Open menu">☰</button>
+  <nav id="nav">
+    <button class="active" data-page="home">Home</button><button data-page="learn">Learn</button><button data-page="actions">Take Action</button><button data-page="calculator">Eco Calculator</button><button data-page="quiz">Quiz</button><button data-page="assistant">Eco Helper</button>
+  </nav>
+</div></header>
+<main>
+<section class="page active" id="home">
+ <div class="hero">
+  <div><div class="eyebrow">Small steps. Greener future.</div><h1>Make the planet<br>part of your plan.</h1><p>Discover simple ways to reduce waste, protect wildlife, and use Earth's resources wisely. Every choice can make a difference.</p><button class="btn" onclick="showPage('actions')">Explore ways to help ↗</button></div>
+  <div class="hero-art" aria-label="Earth illustration">🌍</div>
+ </div>
+ <div class="section-head"><div><h2>Where will you start?</h2><p>Choose one area and try a small change today.</p></div></div>
+ <div class="grid">
+  <article class="card"><div class="emoji">♻️</div><h3>Reduce waste</h3><p>Reuse what you can, sort recyclables, and avoid unnecessary packaging.</p><span class="small-link" onclick="showPage('learn')">Learn more →</span></article>
+  <article class="card"><div class="emoji">💧</div><h3>Save water</h3><p>Use only the water you need and fix wasteful habits at home.</p><span class="small-link" onclick="showPage('actions')">Try a tip →</span></article>
+  <article class="card"><div class="emoji">🦋</div><h3>Protect nature</h3><p>Keep habitats clean and respect the animals and plants around us.</p><span class="small-link" onclick="showPage('learn')">Discover why →</span></article>
+ </div>
+ <div class="section-head"><div><h2>Your EcoLife progress</h2><p>Your completed actions are saved on this device.</p></div></div>
+ <div class="stat-row"><div class="stat"><strong id="homeDone">0</strong><span>Actions completed</span></div><div class="stat"><strong id="homeScore">0%</strong><span>Challenge progress</span></div><div class="stat"><strong id="homeQuiz">0</strong><span>Quiz points</span></div></div>
+ <div class="banner"><div><h3>One small action is a great beginning.</h3><p>Pick a challenge and tick it off when you complete it.</p></div><button class="btn secondary" onclick="showPage('actions')">View challenges</button></div>
+</section>
+
+<section class="page" id="learn">
+ <div class="page-title"><div class="eyebrow">Understand the planet</div><h1>Learn about sustainability</h1><p>Sustainability means using resources carefully so people, animals, and nature can thrive now and in the future.</p></div>
+ <div class="feature-grid">
+  <article class="feature"><div class="feature-top">♻️</div><div class="feature-body"><h3>Reduce, reuse, recycle</h3><p>Reducing means creating less waste. Reusing gives an item another purpose. Recycling turns suitable materials into new products.</p><div class="tip">Try this: bring a reusable water bottle instead of using a new disposable one each time.</div></div></article>
+  <article class="feature"><div class="feature-top">🌳</div><div class="feature-body"><h3>Care for forests and habitats</h3><p>Trees and natural habitats provide shelter for wildlife and support healthy ecosystems. Litter and habitat damage can put them at risk.</p><div class="tip">Try this: leave parks and beaches as clean as you found them.</div></div></article>
+  <article class="feature"><div class="feature-top">💧</div><div class="feature-body"><h3>Protect water</h3><p>Fresh water is important for people, plants, and animals. Saving water helps reduce pressure on this valuable resource.</p><div class="tip">Try this: turn off the tap while brushing your teeth.</div></div></article>
+  <article class="feature"><div class="feature-top">⚡</div><div class="feature-body"><h3>Use energy wisely</h3><p>Electricity is used for lighting, cooling, transport, and many everyday activities. Avoid wasting energy when it is not needed.</p><div class="tip">Try this: switch off lights and devices when they are not being used.</div></div></article>
+  <article class="feature"><div class="feature-top">🐢</div><div class="feature-body"><h3>Protect animals</h3><p>Wildlife needs safe habitats, clean water, and healthy food sources. Pollution and litter can harm animals and their homes.</p><div class="tip">Try this: never leave rubbish behind in natural areas.</div></div></article>
+  <article class="feature"><div class="feature-top">🌱</div><div class="feature-body"><h3>Think about the future</h3><p>Sustainable choices help communities meet today's needs while caring for the needs of future generations.</p><div class="tip">Try this: choose one habit your family can keep doing every week.</div></div></article>
+ </div>
+</section>
+
+<section class="page" id="actions">
+ <div class="page-title"><div class="eyebrow">Make a difference</div><h1>Your sustainability challenges</h1><p>Choose realistic actions. Tick them when you have completed them and watch your progress grow.</p></div>
+ <div class="card" style="margin-top:22px"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><strong id="challengeCount">0 of 8 completed</strong><strong id="challengePercent">0%</strong></div><div class="progress"><div id="challengeBar"></div></div><p id="encourage" style="color:var(--muted)">Every good habit starts with one step.</p></div>
+ <div class="grid" id="challengeList" style="margin-top:18px">
+  <article class="card"><div class="emoji">🧴</div><h3>Use a reusable bottle</h3><p>Refill a bottle instead of choosing a disposable one.</p><label><input type="checkbox" class="challenge" style="width:auto;margin-right:8px"> I completed this</label></article>
+  <article class="card"><div class="emoji">💡</div><h3>Switch off unused lights</h3><p>Check your room before leaving it.</p><label><input type="checkbox" class="challenge" style="width:auto;margin-right:8px"> I completed this</label></article>
+  <article class="card"><div class="emoji">🚰</div><h3>Save water</h3><p>Turn off the tap when you do not need running water.</p><label><input type="checkbox" class="challenge" style="width:auto;margin-right:8px"> I completed this</label></article>
+  <article class="card"><div class="emoji">🛍️</div><h3>Reuse a shopping bag</h3><p>Take a reusable bag when shopping with your family.</p><label><input type="checkbox" class="challenge" style="width:auto;margin-right:8px"> I completed this</label></article>
+  <article class="card"><div class="emoji">🗑️</div><h3>Put rubbish in a bin</h3><p>Keep your surroundings clean and tidy.</p><label><input type="checkbox" class="challenge" style="width:auto;margin-right:8px"> I completed this</label></article>
+  <article class="card"><div class="emoji">📄</div><h3>Use both sides of paper</h3><p>Reuse paper when it is suitable for notes or drafts.</p><label><input type="checkbox" class="challenge" style="width:auto;margin-right:8px"> I completed this</label></article>
+  <article class="card"><div class="emoji">🌿</div><h3>Care for a plant</h3><p>Water a plant carefully and learn what it needs.</p><label><input type="checkbox" class="challenge" style="width:auto;margin-right:8px"> I completed this</label></article>
+  <article class="card"><div class="emoji">🐾</div><h3>Respect wildlife</h3><p>Watch animals from a safe distance and never leave litter.</p><label><input type="checkbox" class="challenge" style="width:auto;margin-right:8px"> I completed this</label></article>
+ </div>
+</section>
+
+<section class="page" id="calculator">
+ <div class="page-title"><div class="eyebrow">Make your choices count</div><h1>Eco calculators</h1><p>Use these simple estimators to explore how everyday habits can add up. Results are estimates, not scientific measurements.</p></div>
+ <div class="tool-layout">
+  <div class="tool-card"><div class="emoji">🧴</div><h2>Reusable bottle estimator</h2><p style="color:var(--muted)">Estimate how many disposable bottles you might avoid by using a reusable bottle.</p><label for="bottles">Disposable bottles you would use each week</label><input id="bottles" type="number" min="0" max="500" value="5"><label for="weeks">Number of weeks</label><input id="weeks" type="number" min="1" max="52" value="4"><button class="btn secondary" style="margin-top:16px" onclick="calcBottles()">Calculate</button><div class="result" id="bottleResult">Enter your numbers and calculate your estimate.</div></div>
+  <div class="tool-card"><div class="emoji">💡</div><h2>Electricity habit estimator</h2><p style="color:var(--muted)">Estimate the hours a light is switched off when it is not needed.</p><label for="hours">Hours saved each day</label><input id="hours" type="number" min="0" max="24" value="2"><label for="days">Number of days</label><input id="days" type="number" min="1" max="365" value="30"><button class="btn secondary" style="margin-top:16px" onclick="calcHours()">Calculate</button><div class="result" id="hoursResult">Enter your numbers and calculate your estimate.</div></div>
+ </div>
+ <p class="tip">Remember: calculators on this page are learning tools. Actual environmental impact depends on the product, local recycling systems, and how energy is produced.</p>
+</section>
+
+<section class="page" id="quiz">
+ <div class="page-title"><div class="eyebrow">Test what you know</div><h1>EcoLife knowledge quiz</h1><p>Answer each question and see how much you have learned about sustainability.</p></div>
+ <div class="tool-card" style="max-width:760px;margin-top:22px">
+  <div style="display:flex;justify-content:space-between"><strong id="quizProgress">Question 1 of 5</strong><strong id="quizPoints">Points: 0</strong></div><div class="progress"><div id="quizBar" style="width:20%"></div></div>
+  <h2 id="question" style="margin-top:22px">What does sustainability mean?</h2><div id="options"></div><div class="feedback" id="quizFeedback"></div><button class="btn secondary" id="nextQuestion" onclick="nextQuiz()" disabled>Next question →</button>
+ </div>
+</section>
+
+<section class="page" id="assistant">
+ <div class="page-title"><div class="eyebrow">Your everyday eco guide</div><h1>Ask the Eco Helper</h1><p>Type a question about saving water, recycling, energy, or protecting nature. The helper gives suggestions from its built-in guide.</p></div>
+ <div class="tool-card" style="max-width:800px;margin-top:22px">
+  <div class="chat" id="chat"><div class="bubble"><strong>Eco Helper 🌱</strong><br>Hello! Ask me how to make a more sustainable choice. Try “How can I save water?”</div></div>
+  <div class="chat-controls"><input id="chatInput" placeholder="Ask an eco question..." onkeydown="if(event.key==='Enter')sendChat()"><button class="btn secondary" onclick="sendChat()">Send</button></div>
+  <p style="font-size:.85rem;color:var(--muted)">This is a built-in educational helper with prepared answers, not a live AI service.</p>
+ </div>
+</section>
+</main>
+<footer><div class="footer-inner"><div><div class="logo" style="color:white">🌱 EcoLife</div><p>Make every choice count.</p></div><div><strong>A healthier planet starts with us.</strong><p>A student sustainability project</p></div><div><p>Learn • Act • Protect • Repeat</p><p>© <span id="year"></span> EcoLife</p></div></div></footer>
+<div class="toast" id="toast"></div>
+<script>
+const pages=[...document.querySelectorAll('.page')], navButtons=[...document.querySelectorAll('nav button')];
+function showPage(id){pages.forEach(p=>p.classList.toggle('active',p.id===id));navButtons.forEach(b=>b.classList.toggle('active',b.dataset.page===id));document.getElementById('nav').classList.remove('open');window.scrollTo({top:0,behavior:'smooth'});if(id==='home')updateStats()}
+navButtons.forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
+document.getElementById('menuBtn').addEventListener('click',()=>document.getElementById('nav').classList.toggle('open'));
+document.getElementById('year').textContent=new Date().getFullYear();
+function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.style.display='block';setTimeout(()=>t.style.display='none',2200)}
+const checks=[...document.querySelectorAll('.challenge')];
+let saved=JSON.parse(localStorage.getItem('ecolifeChallenges')||'[]');
+checks.forEach((c,i)=>{c.checked=!!saved[i];c.addEventListener('change',()=>{saved=checks.map(x=>x.checked);localStorage.setItem('ecolifeChallenges',JSON.stringify(saved));updateStats();toast(c.checked?'Challenge completed! 🌱':'Challenge unchecked')})});
+function updateStats(){let n=checks.filter(c=>c.checked).length,p=Math.round(n/checks.length*100);document.getElementById('challengeCount').textContent=`${n} of ${checks.length} completed`;document.getElementById('challengePercent').textContent=p+'%';document.getElementById('challengeBar').style.width=p+'%';document.getElementById('encourage').textContent=n===8?'Amazing! You completed every challenge.':n>=4?'Great progress! Keep building good habits.':n?'Nice start. Keep going one step at a time.':'Every good habit starts with one step.';document.getElementById('homeDone').textContent=n;document.getElementById('homeScore').textContent=p+'%';document.getElementById('homeQuiz').textContent=localStorage.getItem('ecolifeQuizBest')||0}
+updateStats();
+function calcBottles(){let b=Number(document.getElementById('bottles').value),w=Number(document.getElementById('weeks').value);if(!Number.isFinite(b)||!Number.isFinite(w)||b<0||w<1){document.getElementById('bottleResult').textContent='Please enter valid numbers.';return}document.getElementById('bottleResult').innerHTML=`You could avoid using about <strong>${Math.round(b*w)} bottles</strong> over ${w} weeks, if you replace each one with a reusable bottle.`}
+function calcHours(){let h=Number(document.getElementById('hours').value),d=Number(document.getElementById('days').value);if(!Number.isFinite(h)||!Number.isFinite(d)||h<0||h>24||d<1){document.getElementById('hoursResult').textContent='Please enter valid numbers (0–24 hours and at least 1 day).';return}document.getElementById('hoursResult').innerHTML=`That is <strong>${(h*d).toLocaleString()} hours</strong> of light use avoided over ${d} days. Actual electricity saved depends on the bulb.`}
+const questions=[
+ {q:'What does sustainability mean?',o:['Using resources carefully for the future','Using as many resources as possible','Throwing everything away'],a:0,e:'Sustainability means meeting needs today while caring for the future.'},
+ {q:'Which action helps reduce waste?',o:['Using a new bag every time','Reusing a shopping bag','Throwing recyclable items on the ground'],a:1,e:'Reusable bags can help reduce single-use waste.'},
+ {q:'Why should we protect animal habitats?',o:['Animals need safe places to live','Habitats are not important','Animals should live near rubbish'],a:0,e:'Habitats provide animals with food, shelter, and space.'},
+ {q:'Which habit can help save water?',o:['Leaving the tap running','Taking more water than needed','Turning off the tap when brushing'],a:2,e:'Turning off the tap when it is not needed helps avoid wasting water.'},
+ {q:'What should you do with litter in a park?',o:['Leave it for someone else','Put it in the correct bin','Throw it near a tree'],a:1,e:'Putting litter in a bin helps keep nature clean and safer for wildlife.'}
+];
+let qIndex=0,score=0,answered=false;
+function renderQuiz(){let q=questions[qIndex];document.getElementById('quizProgress').textContent=`Question ${qIndex+1} of ${questions.length}`;document.getElementById('quizPoints').textContent='Points: '+score;document.getElementById('quizBar').style.width=((qIndex+1)/questions.length*100)+'%';document.getElementById('question').textContent=q.q;document.getElementById('quizFeedback').textContent='';document.getElementById('nextQuestion').disabled=true;document.getElementById('nextQuestion').textContent=qIndex===questions.length-1?'See my result':'Next question →';answered=false;let box=document.getElementById('options');box.innerHTML='';q.o.forEach((option,i)=>{let b=document.createElement('button');b.className='quiz-option';b.textContent=option;b.onclick=()=>chooseAnswer(i,b);box.appendChild(b)})}
+function chooseAnswer(i,btn){if(answered)return;answered=true;let q=questions[qIndex],buttons=[...document.querySelectorAll('.quiz-option')];buttons.forEach(b=>b.disabled=true);if(i===q.a){score++;btn.classList.add('selected');document.getElementById('quizFeedback').textContent='Correct! '+q.e}else{btn.classList.add('selected');buttons[q.a].classList.add('selected');document.getElementById('quizFeedback').textContent='Not quite. '+q.e}document.getElementById('quizPoints').textContent='Points: '+score;document.getElementById('nextQuestion').disabled=false}
+function nextQuiz(){if(!answered)return;if(qIndex<questions.length-1){qIndex++;renderQuiz()}else{let best=Math.max(score,Number(localStorage.getItem('ecolifeQuizBest')||0));localStorage.setItem('ecolifeQuizBest',best);document.getElementById('question').textContent=`You scored ${score} out of ${questions.length}!`;document.getElementById('options').innerHTML='<p>Keep learning and try again to improve your score.</p>';document.getElementById('quizFeedback').textContent=score===5?'Excellent work! You are an EcoLife star.':'Good effort! Review the Learn page and give it another try.';document.getElementById('nextQuestion').textContent='Try again';document.getElementById('nextQuestion').disabled=false;document.getElementById('nextQuestion').onclick=()=>{qIndex=0;score=0;document.getElementById('nextQuestion').onclick=nextQuiz;renderQuiz();updateStats()};updateStats()}}
+renderQuiz();
+function sendChat(){let input=document.getElementById('chatInput'),v=input.value.trim();if(!v)return;addBubble(v,'user');input.value='';let s=v.toLowerCase(),answer='A good first step is to reduce waste, reuse items when possible, and choose products that last. Try our Take Action challenges for simple ideas!';if(/water|tap|shower/.test(s))answer='To save water, turn off the tap while brushing, take only the water you need, and tell an adult about leaking taps.';else if(/recycl|plastic|bottle|waste|trash|rubbish|bin/.test(s))answer='Try to reduce waste first, reuse items when possible, and sort recyclable materials according to your local recycling rules. Never leave rubbish in nature.';else if(/animal|wildlife|pet|nature|habitat/.test(s))answer='Protect wildlife by keeping natural places clean, respecting animals from a safe distance, and never disturbing their homes.';else if(/energy|electric|light|power/.test(s))answer='Use energy wisely: switch off lights and devices when they are not needed, and use natural daylight when it is practical.';else if(/school|project|sustain/.test(s))answer='For a school sustainability project, choose one clear problem, set a target before testing, and track actions you can measure. Your project focuses on reducing waste and protecting the environment.';setTimeout(()=>addBubble(answer,'bot'),180)}
+function addBubble(text,type){let d=document.createElement('div');d.className='bubble'+(type==='user'?' user':'');d.textContent=text;document.getElementById('chat').appendChild(d);document.getElementById('chat').scrollTop=document.getElementById('chat').scrollHeight}
+</script>
+</body>
+</html>
